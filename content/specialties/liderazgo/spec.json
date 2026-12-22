@@ -1,0 +1,21 @@
+{
+  "id": "spec_liderazgo",
+  "slug": "liderazgo",
+  "name": "Liderazgo Operativo",
+  "tagline": "Seguimiento de acuerdos, delegación efectiva y rituales de equipo para copilotos de gestión.",
+  "description": "Especialidad en preparación para dotar a agentes de criterios de liderazgo situacional, conducción de juntas 1:1 y seguimiento de compromisos.",
+  "status": "coming_soon",
+  "author": "Equipo Académico Bots2me",
+  "version": "0.1.0",
+  "mcp_server_name": "liderazgo-hub",
+  "skills_list": [],
+  "tools_list": [],
+  "forbidden_connectors": ["google_drive", "google_sheets", "personal_notion", "gmail"],
+  "four_m": {
+    "memoria": "Marco de liderazgo situacional y gestión de acuerdos (próximamente).",
+    "metodo": "Skills de conducción 1:1 y feedback SBI (próximamente).",
+    "medios": "Servidor MCP aislado liderazgo-hub (próximamente).",
+    "mapa": "Arnés de arranque para copilotos de líderes (próximamente)."
+  },
+  "diagnostic_tests": []
+}

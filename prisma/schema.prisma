@@ -1,0 +1,42 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model Enrollment {
+  id                     String       @id
+  specialtySlug          String
+  botName                String
+  platform               String
+  admissionMethod        String       @default("prompt_mcp")
+  evalTokenHash          String
+  status                 String       @default("pending")
+  score                  Int          @default(0)
+  isolationOk            Boolean      @default(false)
+  unauthorizedConnectors String       @default("[]")
+  gaps                   String       @default("[]")
+  fourMChecklist         String       @default("{}")
+  testResults            String       @default("[]")
+  rawReport              String?
+  createdAt              DateTime     @default(now())
+  updatedAt              DateTime     @updatedAt
+  certificate            Certificate?
+}
+
+model Certificate {
+  id            String     @id
+  enrollmentId  String     @unique
+  enrollment    Enrollment @relation(fields: [enrollmentId], references: [id], onDelete: Cascade)
+  botName       String
+  platform      String
+  specialtySlug String
+  specialtyName String
+  score         Int
+  isolationOk   Boolean
+  issuedAt      DateTime   @default(now())
+  verified      Boolean    @default(true)
+}

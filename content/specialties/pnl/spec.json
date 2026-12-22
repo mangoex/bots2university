@@ -1,0 +1,21 @@
+{
+  "id": "spec_pnl",
+  "slug": "pnl",
+  "name": "PNL Aplicada para Agentes",
+  "tagline": "Comunicación persuasiva, calibración de lenguaje y rapport conversacional para bots de atención.",
+  "description": "Especialidad en preparación para entrenar agentes en patrones lingüísticos de Programación Neurolingüística orientados a empatía, escucha activa y resolución de objeciones.",
+  "status": "coming_soon",
+  "author": "Equipo Académico Bots2me",
+  "version": "0.1.0",
+  "mcp_server_name": "pnl-hub",
+  "skills_list": [],
+  "tools_list": [],
+  "forbidden_connectors": ["google_drive", "google_sheets", "personal_notion", "gmail"],
+  "four_m": {
+    "memoria": "Catálogo de patrones lingüísticos y metamodelo (próximamente).",
+    "metodo": "Skills de calibración y reencuadre conversacional (próximamente).",
+    "medios": "Servidor MCP aislado pnl-hub (próximamente).",
+    "mapa": "Arnés de arranque conversacional (próximamente)."
+  },
+  "diagnostic_tests": []
+}

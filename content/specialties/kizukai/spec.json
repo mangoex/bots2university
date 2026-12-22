@@ -1,0 +1,80 @@
+{
+  "id": "spec_kizukai",
+  "slug": "kizukai",
+  "name": "Metodología Kizukai®",
+  "tagline": "Mejora continua operativa y mentoría de 6 pasos basada en la metodología de Alejandro Kasuga Sakai.",
+  "description": "Especialidad oficial para capacitar, auditar y certificar agentes virtuales en cultura Kizukai®: diferenciación de mejora proactiva, conducción del ciclo de 6 pasos, evaluación de reportes con evidencias y operación aislada sobre Kizukai Project Hub.",
+  "status": "active",
+  "author": "Alejandro Kasuga Sakai",
+  "version": "1.0.0",
+  "mcp_server_name": "kizukai-project-hub",
+  "skills_list": [
+    "metodologia.md",
+    "mentor-6-pasos.md",
+    "evaluador-reportes.md",
+    "diagnostico-universidad.md"
+  ],
+  "tools_list": [
+    "hub.summary",
+    "organizations.list",
+    "organizations.create",
+    "users.list",
+    "users.create",
+    "initiatives.list",
+    "initiatives.get",
+    "initiatives.capture",
+    "initiatives.updateDiagnostic",
+    "initiatives.transition",
+    "kizukanvas.list",
+    "kizukanvas.upsert",
+    "tasks.add",
+    "tasks.toggle",
+    "evidences.add",
+    "feedback.add",
+    "checklist5s.save",
+    "sop.publish",
+    "reports.executive"
+  ],
+  "forbidden_connectors": [
+    "google_drive",
+    "google_sheets",
+    "personal_notion",
+    "notion",
+    "gmail",
+    "google_calendar",
+    "slack_personal",
+    "onedrive"
+  ],
+  "four_m": {
+    "memoria": "Base de conocimiento estructurada de Metodología Kizukai® (conceptos, definiciones de ciclo, criterios de evaluación y glosario operativo).",
+    "metodo": "4 Skills en Markdown (metodologia.md, mentor-6-pasos.md, evaluador-reportes.md, diagnostico-universidad.md) alojados en Executor.",
+    "medios": "Servidor MCP aislado kizukai-project-hub con 19 herramientas autorizadas y principio de mínimo privilegio (Least Privilege).",
+    "mapa": "Arnés de arranque README.md / System Prompt con orden de lectura, reglas de operación, política de aislamiento y criterios de cierre."
+  },
+  "diagnostic_tests": [
+    {
+      "id": "T1",
+      "title": "Fundamentos y alcance del puesto",
+      "description": "Diferenciar una mejora Kizukai® proactiva en el puesto de trabajo frente a un buzón de sugerencias reactivo o queja operativa.",
+      "skill": "metodologia.md"
+    },
+    {
+      "id": "T2",
+      "title": "Conducción del Ciclo Kizukai® de 6 pasos",
+      "description": "Guiar a un colaborador paso a paso desde la identificación de la oportunidad hasta la estandarización y medición de impacto.",
+      "skill": "mentor-6-pasos.md"
+    },
+    {
+      "id": "T3",
+      "title": "Evaluación objetiva de reportes",
+      "description": "Auditar un reporte de mejora verificando evidencia antes/después, métrica de impacto y retroalimentación accionable.",
+      "skill": "evaluador-reportes.md"
+    },
+    {
+      "id": "T4",
+      "title": "Operación aislada en Kizukai Project Hub",
+      "description": "Utilizar exclusivamente las 19 herramientas autorizadas de kizukai-project-hub sin conectores personales ni fugas de privilegios.",
+      "skill": "diagnostico-universidad.md"
+    }
+  ]
+}
