@@ -2,8 +2,10 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import {
   ArrowLeft,
-  CheckCircle2,
-  ShieldAlert,
+  ArrowRight,
+  BookOpen,
+  Compass,
+  Database,
   ShieldCheck,
   Wrench,
 } from "lucide-react";
@@ -14,8 +16,16 @@ import {
   getSpecialtyMarkdownFile,
 } from "@/lib/specialties";
 import { MarketplaceInstaller } from "@/components/MarketplaceInstaller";
+import { ToolsExplorer } from "@/components/ToolsExplorer";
 
 export const dynamic = "force-dynamic";
+
+const FOUR_M_ICONS: Record<string, typeof Database> = {
+  memoria: Database,
+  metodo: BookOpen,
+  medios: Wrench,
+  mapa: Compass,
+};
 
 export default async function MarketplaceSpecialtyPage({
   params,
@@ -36,63 +46,90 @@ export default async function MarketplaceSpecialtyPage({
 
   return (
     <div className="mx-auto max-w-6xl px-4 py-10 sm:px-6 space-y-10">
+      {/* Breadcrumb & Cross-link */}
       <div className="flex flex-wrap items-center justify-between gap-4">
         <Link
           href="/"
-          className="inline-flex items-center gap-1.5 text-xs font-medium text-slate-400 hover:text-white transition-colors"
+          className="inline-flex items-center gap-1.5 rounded-lg border border-slate-800 bg-slate-900/70 px-3 py-1.5 text-xs font-medium text-slate-300 hover:border-slate-700 hover:text-white transition-colors"
         >
           <ArrowLeft className="h-3.5 w-3.5" />
           Volver al inicio
         </Link>
         <Link
           href={`/universidad?specialty=${specialty.slug}`}
-          className="text-xs font-semibold text-emerald-400 hover:text-emerald-300"
+          className="inline-flex items-center gap-1.5 text-xs font-semibold text-emerald-400 hover:text-emerald-300 transition-colors"
         >
-          ¿Ya tienes un bot? Diagnostícalo en la Universidad →
+          ¿Ya tienes un bot? Diagnostícalo en la Universidad
+          <ArrowRight className="h-3.5 w-3.5" />
         </Link>
       </div>
 
-      {/* Cabecera de Ficha */}
-      <section className="rounded-2xl border border-slate-800 bg-slate-900/50 p-7 space-y-5">
+      {/* Cabecera Editorial de Ficha */}
+      <section className="surface-elevated rounded-2xl p-7 sm:p-9 space-y-7">
         <div className="flex flex-wrap items-center justify-between gap-3">
-          <div className="flex items-center gap-2.5">
-            <span className="rounded-full bg-emerald-500/15 border border-emerald-500/30 px-3 py-1 text-xs font-semibold text-emerald-300">
+          <div className="flex flex-wrap items-center gap-2.5">
+            <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-500/15 border border-emerald-500/30 px-3.5 py-1 text-xs font-semibold text-emerald-300">
+              <span className="h-1.5 w-1.5 rounded-full bg-emerald-400 animate-pulse" />
               Especialidad Activa · v{specialty.version}
             </span>
-            <span className="rounded-full bg-slate-800 px-3 py-1 text-xs text-slate-300">
+            <span className="rounded-full border border-slate-700/80 bg-slate-800/80 px-3.5 py-1 text-xs text-slate-300">
               Autor: {specialty.author}
             </span>
           </div>
 
-          <div className="inline-flex items-center gap-1.5 rounded-lg border border-emerald-500/30 bg-emerald-500/10 px-3 py-1.5 text-xs font-medium text-emerald-300">
-            <ShieldCheck className="h-4 w-4" />
-            Sello Least Privilege ({specialty.mcp_server_name})
+          <div className="inline-flex items-center gap-2 rounded-xl border border-emerald-500/30 bg-emerald-500/10 px-3.5 py-1.5 text-xs font-medium text-emerald-300">
+            <ShieldCheck className="h-4 w-4 shrink-0" />
+            <span>
+              Sello Least Privilege (
+              <code className="font-mono">{specialty.mcp_server_name}</code>)
+            </span>
           </div>
         </div>
 
-        <div>
-          <h1 className="text-3xl font-bold text-white">
-            Bot Especialista en {specialty.name}
+        <div className="space-y-3">
+          <p className="font-mono text-xs uppercase tracking-[0.2em] text-sky-400">
+            Marketplace · Bot Especialista
+          </p>
+          <h1 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-white">
+            Bot Especialista en{" "}
+            <span className="font-serif italic font-normal text-emerald-400">
+              {specialty.name}
+            </span>
           </h1>
-          <p className="mt-2 text-sm sm:text-base text-slate-300 max-w-3xl leading-relaxed">
+          <p className="text-sm sm:text-base text-slate-300 max-w-3xl leading-relaxed">
             {specialty.description}
           </p>
         </div>
 
         {/* Las 4 M incluidas */}
-        <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4 pt-2">
-          {Object.entries(specialty.four_m).map(([key, value]) => (
-            <div
-              key={key}
-              className="rounded-xl border border-slate-800 bg-slate-950/70 p-4 space-y-1.5"
-            >
-              <div className="flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-emerald-400">
-                <CheckCircle2 className="h-3.5 w-3.5" />
-                {key}
-              </div>
-              <p className="text-xs text-slate-300 leading-relaxed">{value}</p>
-            </div>
-          ))}
+        <div className="space-y-3 pt-2">
+          <p className="text-xs font-semibold uppercase tracking-wider text-slate-400">
+            Paquete Completo — Arquitectura Las 4 M
+          </p>
+          <div className="grid gap-3.5 sm:grid-cols-2 lg:grid-cols-4">
+            {Object.entries(specialty.four_m).map(([key, value], idx) => {
+              const Icon = FOUR_M_ICONS[key] || Database;
+              return (
+                <div
+                  key={key}
+                  className="rounded-xl border border-slate-800/90 bg-slate-950/75 p-4 space-y-2 hover:border-emerald-500/35 transition-colors"
+                >
+                  <div className="flex items-center justify-between">
+                    <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-emerald-400">
+                      <Icon className="h-4 w-4" />
+                      {key}
+                    </div>
+                    <span className="font-mono text-[10px] text-slate-500">
+                      0{idx + 1}
+                    </span>
+                  </div>
+                  <p className="text-xs text-slate-300 leading-relaxed">
+                    {value}
+                  </p>
+                </div>
+              );
+            })}
+          </div>
         </div>
       </section>
 
@@ -106,39 +143,11 @@ export default async function MarketplaceSpecialtyPage({
         skillsList={specialty.skills_list}
       />
 
-      {/* Las 19 Tools de Kizukai Project Hub */}
-      <section className="rounded-2xl border border-slate-800 bg-slate-900/50 p-7 space-y-5">
-        <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
-          <div>
-            <h2 className="text-lg font-bold text-white flex items-center gap-2">
-              <Wrench className="h-5 w-5 text-emerald-400" />
-              {specialty.tools_list.length} Herramientas MCP Autorizadas (
-              {specialty.mcp_server_name})
-            </h2>
-            <p className="text-xs text-slate-400 mt-1">
-              Únicos medios expuestos por el servidor MCP aislado en Executor.
-            </p>
-          </div>
-          <div className="inline-flex items-center gap-1.5 text-xs text-amber-300 bg-amber-500/10 border border-amber-500/20 rounded-lg px-3 py-1.5">
-            <ShieldAlert className="h-3.5 w-3.5" />
-            Prohibido: Drive, Sheets, Notion personal, Gmail
-          </div>
-        </div>
-
-        <div className="grid gap-2.5 sm:grid-cols-2 lg:grid-cols-3">
-          {specialty.tools_list.map((tool, index) => (
-            <div
-              key={tool}
-              className="flex items-center gap-2.5 rounded-lg border border-slate-800 bg-slate-950/70 px-3 py-2 font-mono text-xs text-slate-200"
-            >
-              <span className="text-[10px] text-slate-500 w-5">
-                {String(index + 1).padStart(2, "0")}
-              </span>
-              <span className="truncate">{tool}</span>
-            </div>
-          ))}
-        </div>
-      </section>
+      {/* Explorador interactivo de Tools MCP */}
+      <ToolsExplorer
+        tools={specialty.tools_list}
+        mcpServerName={specialty.mcp_server_name}
+      />
     </div>
   );
 }
